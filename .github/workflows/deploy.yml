@@ -87,7 +87,7 @@ jobs:
           VP_GIT_HOOKS: '0'
       - if: steps.gate.outputs.run == 'true'
         run: bun run build
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         if: steps.gate.outputs.run == 'true'
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
@@ -160,7 +160,7 @@ jobs:
         if: ${{ !github.event.repository.private }}
         with:
           subject-path: 'dist/**'
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -386,7 +386,7 @@ jobs:
         env:
           VP_GIT_HOOKS: '0'
       - run: bun run build
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
