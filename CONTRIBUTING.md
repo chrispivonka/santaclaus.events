@@ -4,7 +4,7 @@ By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md). Found a s
 
 ## Setup
 
-You need Node.js 24 (with [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the repo) and [Bun](https://bun.com) 1.4 for installing packages and running scripts.
+You need Node.js 26 (with [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the repo) and [Bun](https://bun.com) 1.4 for installing packages and running scripts.
 
 ```sh
 bun install        # also installs the pre-commit hook
