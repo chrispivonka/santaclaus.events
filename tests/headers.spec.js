@@ -13,7 +13,7 @@ test.describe('security and cache headers', () => {
         expect(csp).toContain("default-src 'self'");
         expect(csp).toContain("frame-ancestors 'none'");
         expect(csp).toContain('upgrade-insecure-requests');
-        expect(csp).toMatch(/script-src 'self' 'sha256-/);
+        expect(csp).toMatch(/script-src 'self'( https:\/\/challenges\.cloudflare\.com)? 'sha256-/);
         expect(csp).toMatch(/style-src 'self' 'sha256-/);
         expect(csp).not.toMatch(/unsafe-inline|unsafe-eval/);
         expect(Number(headers['strict-transport-security'].match(/max-age=(\d+)/)[1])).toBeGreaterThanOrEqual(31536000);
