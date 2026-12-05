@@ -1,37 +1,35 @@
+# Commit prefixes decide what ships: runtime dependency updates are `fix(deps)`, so merging
+# one releases and deploys a patch; dev-only and CI updates are `chore`/`ci`, so they don't.
+# Patch and minor updates merge themselves once green (merge-when-green.yml); majors wait.
 version: 2
 updates:
-  - package-ecosystem: bun
+  - package-ecosystem: npm
     directory: /
-    target-branch: development
     schedule:
       interval: weekly
-      day: monday
-    # Wait a few days after a release before proposing it; most malicious package versions are caught and pulled in that window.
     cooldown:
-      default-days: 3
-    # Playwright 1.65 ships Firefox 159, which crashes the page in the a11y "every interactive state" test.
-    # Skip 1.65.x (a range, since the wildcard form let grouped PR #64 through); 1.66 will be proposed as usual.
-    ignore:
-      - dependency-name: '@playwright/test'
-        versions: ['>= 1.65.0, < 1.66.0']
+      default-days: 7
     groups:
-      bun-minor-and-patch:
+      dependencies:
+        dependency-type: production
         update-types: [minor, patch]
-    labels: [dependencies]
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
     commit-message:
-      prefix: deps
+      prefix: fix
+      prefix-development: chore
+      include: scope
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: development
     schedule:
       interval: weekly
-      day: monday
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
-      github-actions:
-        patterns: ['*']
-    labels: [dependencies, ci]
+      actions:
+        patterns: ["*"]
     commit-message:
       prefix: ci
+      include: scope

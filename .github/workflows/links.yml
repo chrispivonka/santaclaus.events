@@ -1,0 +1,27 @@
+# Weekly check of every link on the live site. A failing run is tracked in one issue until a
+# later run passes.
+name: Link check
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays 14:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  task:
+    uses: chrispivonka/github-actions/.github/workflows/run-task.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    with:
+      command: >-
+        bunx linkinator@8.1.0 "${PRODUCTION_URL:-https://santaclaus.events}" --recurse --retry --retry-errors
+        --skip '^https://script\.google\.com' --skip '^https://(www\.)?facebook\.com'
+      install: false
