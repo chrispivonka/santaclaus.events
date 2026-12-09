@@ -4,5 +4,4 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 node scripts/deploy-aws.js
-if [[ ${STAGE:?} == preview ]]; then url=${PREPROD_URL:-https://preview.santaclaus.events}; else url=${PRODUCTION_URL:-https://santaclaus.events}; fi
-echo "$url" >"${DEPLOY_URL_FILE:?}"
+echo "${PRODUCTION_URL:-https://santaclaus.events}" >"${DEPLOY_URL_FILE:?}"

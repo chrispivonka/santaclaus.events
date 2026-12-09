@@ -49,7 +49,6 @@ jobs:
           name: site
           command: scripts/deploy-site.sh
           build: build
-          preview: true
           aws: true
           aws-region: us-east-1
           post-deploy: scripts/verify-deploy.sh
