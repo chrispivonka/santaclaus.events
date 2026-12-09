@@ -4,4 +4,7 @@ rules:
       policies:
         # Every action, GitHub's own included, is pinned to a full commit SHA with its version in a
         # comment. Dependabot updates both together, and a moved or hijacked tag can't change what runs.
+        # The shared pipeline is called at its major version tag (v1), which only moves after its
+        # own checks pass; every action inside it is SHA-pinned.
+        'chrispivonka/github-actions/*': ref-pin
         '*': hash-pin

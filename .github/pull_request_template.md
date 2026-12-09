@@ -8,5 +8,5 @@ After:
 
 ## Checklist
 
-- [ ] Looked at the change on a phone and a desktop (`bun run dev`, or https://preview.santaclaus.events once it lands on `development`)
+- [ ] Looked at the change on a phone and a desktop (`bun run dev`)
 - [ ] New photos went through `bun run images`, new outside services were added to the CSP in `vite.config.js`
