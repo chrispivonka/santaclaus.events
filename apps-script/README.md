@@ -21,7 +21,7 @@ Anything the scripts treat as spam gets the same `ok` answer a real letter or re
   - `BLOCKED_WORDS`: words or phrases that only spam would contain, separated by commas, any case, for example `seo services, crypto`.
 
 - **Cloudflare Turnstile** (off until set up). When the page has a Turnstile site key, each form loads Cloudflare's check once someone starts on it. Most people never see it; it shows a box to tick only when it isn't sure. The script asks Cloudflare whether the answer is real and drops the post if it isn't. If Cloudflare can't be reached, the post goes through (and the error is logged) rather than losing a real letter. To turn it on:
-  1. In the Cloudflare dashboard, open **Turnstile** → **Add widget**. Name it "santaclaus.events", add the hostnames `santaclaus.events` and `preview.santaclaus.events`, and pick **Managed** mode. Copy the **site key** and the **secret key**.
+  1. In the Cloudflare dashboard, open **Turnstile** → **Add widget**. Name it "santaclaus.events", add the hostname `santaclaus.events`, and pick **Managed** mode. Copy the **site key** and the **secret key**.
   2. Put the site key in `index.html` (`<meta name="turnstile-site-key" content="...">`) and release. The site key is public; it's fine in the repository.
   3. After that release, open each Apps Script project in the editor and run `doPost` once to approve the new permission ("Connect to an external service", which the script uses to ask Cloudflare). If that doesn't prompt, see the fix in [Changing the scripts](#changing-the-scripts).
   4. Add the secret key as the `TURNSTILE_SECRET` script property in both projects. The check starts on the next post. Never put the secret key in the repository.
@@ -68,7 +68,7 @@ Edit `PRIVATE_RECIPIENTS` or `PHOTO_RECIPIENTS` in Script Properties. No redeplo
 
 ## Changing the scripts
 
-Change the files here and release as usual. When `common.gs`, `appsscript.json` or a form's script differs from the release that's live in that project (each deployment's description names its release), the Deploy workflow's **Apps Script** job pushes the project with [clasp](https://github.com/google/clasp) and gives its existing deployment a new version, so the URL (and the site) stay the same. Each project gets exactly `common.gs`, its own script and `appsscript.json`; anything else in the project is removed. The job runs only for production releases, because the preview site posts to the same two web apps. A production rollback doesn't roll the scripts back; release a fix instead.
+Change the files here and release as usual. When `common.gs`, `appsscript.json` or a form's script differs from the release that's live in that project (each deployment's description names its release), the production deploy (`scripts/deploy-apps-script.sh`) pushes the project with [clasp](https://github.com/google/clasp) and gives its existing deployment a new version, so the URL (and the site) stay the same. Each project gets exactly `common.gs`, its own script and `appsscript.json`; anything else in the project is removed. It runs only for production releases. A production rollback doesn't roll the scripts back; release a fix instead.
 
 ### Connect GitHub to the scripts (once per project)
 

@@ -4,7 +4,7 @@ import { defineConfig } from 'vite-plus';
 
 // The page's Content Security Policy. The build adds the hashes of the inlined stylesheet
 // and theme script, then ships it two ways: as the real header (infra/content-security-policy.txt,
-// which the Deploy workflow puts on CloudFront; it's what browsers enforce first and what security
+// which the deploy puts on CloudFront; it's what browsers enforce first and what security
 // scanners see) and as a <meta> tag for defense in depth.
 const csp = {
     'default-src': ["'self'"],
