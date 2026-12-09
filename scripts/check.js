@@ -39,7 +39,7 @@ for (const page of ['index.html', '404.html']) {
     }
 }
 
-// The CSP header the Deploy workflow puts on CloudFront must carry the same hashes as the <meta>
+// The CSP header the deploy puts on CloudFront must carry the same hashes as the <meta>
 // policy the build produced, otherwise the browser enforces the stricter header and blocks the inlined stylesheet.
 const cspFile = 'infra/content-security-policy.txt';
 const headerCsp = readFileSync(cspFile, 'utf8').trim();
