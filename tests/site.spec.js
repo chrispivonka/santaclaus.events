@@ -2,6 +2,9 @@ import { test, expect, FORM_TOKEN } from './fixtures.js';
 
 test.describe('home page', () => {
     test.beforeEach(async ({ page }) => {
+        // The booking requests below use December dates; pin the clock before them so they stay
+        // in the future (an unpinned clock made these tests fail once the dates had passed).
+        await page.clock.install({ time: new Date('2026-12-04T19:00:00-07:00') });
         await page.goto('/');
     });
 
