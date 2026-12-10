@@ -21,19 +21,19 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource/caveat": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@playwright/test": "1.64.1",
-    "html-validate": "^11.24.0",
+    "html-validate": "^11.27.0",
     "sharp": "^0.35.6",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0",
     "subset-font": "^2.10.0",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.9.0"
   },
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }
