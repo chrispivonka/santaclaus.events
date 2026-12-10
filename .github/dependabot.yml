@@ -5,11 +5,6 @@ version: 2
 updates:
   - package-ecosystem: bun
     directory: /
-    # Playwright 1.65 ships Firefox 159, which crashes the page in the a11y "every interactive state"
-    # test. Skip 1.65.x; 1.66 will be proposed as usual.
-    ignore:
-      - dependency-name: '@playwright/test'
-        versions: ['>= 1.65.0, < 1.66.0']
     schedule:
       interval: weekly
     cooldown:
